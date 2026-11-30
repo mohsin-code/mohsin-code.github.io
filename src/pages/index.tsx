@@ -18,58 +18,63 @@ const skills = [
 
 const experience = [
   {
-    role: "Research Assistant",
-    org: "University of Saskatchewan — Ko Lab",
+    role: "Graduate Research Assistant",
+    org: "Ko Lab, University of Saskatchewan · Saskatoon, SK",
     date: "Sep 2024 – Present",
     points: [
-      "Architected a 55-module FPGA SoC accelerator (Winograd PE array, hierarchical NoC, DMA engine, multi-bank memory, control FSMs) with end-to-end RTL design and subsystem integration.",
-      "Designed distributed SystemVerilog RTL and FSM control for compute scheduling and memory sequencing, integrating vendor DDR4 EMIF and BRAM IP over AXI.",
-      "Achieved 250 MHz timing closure on Intel Arria-10 via synthesis, STA, pipelining, retiming, and register balancing.",
-      "Reduced ASIC power 4–7% with variable-precision arithmetic units minimizing switching activity under Design Compiler.",
-      "Built self-checking testbenches with golden-reference models and Python/Tcl regression across 15+ configs, cutting debug turnaround 60%.",
-      "Evaluated spatial, depth-wise, and capacity-based tiling strategies for PE-array mapping, balancing compute utilization against on-chip memory and DSP constraints.",
+      "Designed the microarchitecture and SystemVerilog RTL of a 40-module AI inference accelerator, using 41% fewer FPGA resources than prior published designs.",
+      "Built the DDR4 memory interface on an Intel Arria 10 SX SoC and a PCIe Gen3 x8 host link that moves host data into memory at about 6 GB/s.",
+      "Closed timing at 250 MHz and handled the DDR4 clock domain crossing with an asynchronous FIFO and handshake synchronizer.",
+      "Built a UVM environment with constrained-random stimulus, bus functional models for AXI and Avalon-MM, and SystemVerilog assertions.",
+      "Verified the RTL bit-exact against software reference models and automated regression in Python, Tcl and Bash, with 2D maps that make mismatches visible at a glance.",
+      "Led board bring-up, root-causing 10+ memory, clock-crossing and addressing faults over JTAG until all DDR4 read and write tests passed.",
+      "Led DFT research on built-in self-test for low-power AI accelerators, implementing a 2025 IEEE TCAD test architecture in RTL.",
+      "Synthesized an INT8 arithmetic datapath in Synopsys Design Compiler with PrimeTime timing sign-off.",
     ],
   },
   {
-    role: "Research Collaboration — Edge AI Transportation (WIM)",
-    org: "Quarterhill",
-    date: "2026",
+    role: "Research Collaborator",
+    org: "Quarterhill (Edge AI for Transportation) · Saskatoon, SK",
+    date: "May 2026 – Aug 2026",
     points: [
-      "Developing an embedded edge-AI FPGA platform for Weigh-In-Motion calibration, fusing computer vision and axle-sensor streams for real-time vehicle weight estimation.",
-      "Building automated multimodal data-acquisition and validation pipelines across 10,000+ test passages, profiling latency and accuracy pre-deployment.",
+      "Developed the FPGA RTL for the ADC interface, FIR/IIR filtering and multi-channel timestamping of a roadside weigh-in-motion system.",
+      "Defined the validation tests the system had to pass before deployment, setting acceptance criteria with the partner's firmware and system teams and running them across 10,000+ vehicle passages.",
     ],
   },
   {
-    role: "Research Assistant",
-    org: "System-on-Chip Lab, NUST",
-    date: "Mar 2024 – Aug 2024",
+    role: "Software Engineer",
+    org: "Auxcube · Islamabad, Pakistan",
+    date: "Mar 2024 – Oct 2024",
     points: [
-      "Researched fault-tolerant system architectures for deep neural networks, targeting resilience under hardware-induced errors.",
-      "Implemented TinyML inference pipelines for edge deployment, optimizing for latency under constrained resources.",
-      "Programmed FPGAs in Verilog for hardware customization, tuning performance and efficiency.",
+      "Shipped features on two production web platforms, a listings marketplace and a lead-intelligence tool, in shared codebases with up to 11 contributors.",
     ],
   },
   {
-    role: "FPGA Intern",
-    org: "DreamBig Semiconductors",
-    date: "Jan 2024 – Mar 2024",
+    role: "Full-stack Developer",
+    org: "K2X Tech · Peshawar, Pakistan",
+    date: "Aug 2022 – Feb 2024",
     points: [
-      "Shadowed the FPGA/ASIC design team on-site to study industry RTL flows, verification methodology, and chip design practices outside coursework.",
+      "Led one of three production projects in a six-person team, owning a data visualization platform for an international client from requirements through deployment.",
+      "Built the APIs and frontend for an energy-data platform covering 16 countries, rendering millions of records as interactive charts.",
     ],
   },
   {
-    role: "Research Assistant",
-    org: "Secured IoT Devices Lab, Peshawar",
-    date: "Oct 2022 – Jul 2023",
+    role: "Undergraduate Research Assistant",
+    org: "Secured IoT Devices Lab, UET Peshawar · Peshawar, Pakistan",
+    date: "Sep 2022 – Jul 2023",
     points: [
-      "Developed a LoRaWAN-based monitoring system with cloud integration, implementing embedded C firmware for sensor data acquisition on ESP32 nodes over SPI/I2C.",
-      "Built a Raspberry Pi–based gateway and secured the communication stack with cybersecurity protocols for a final-year IoT research project.",
+      "Built a soil-moisture monitoring and irrigation system from custom PCB to cloud dashboard, with bare-metal C firmware on ESP32 nodes.",
     ],
   },
 ]
 
+const publications = [
+  { title: "Streaming Overlap Dataflow for Winograd Accelerators", meta: "S. M. Shah, S.-B. Ko · Under review, IEEE TCAS-I, 2026" },
+  { title: "Stage-Wise Precision for INT8 Winograd Accelerators", meta: "S. M. Shah, S.-B. Ko · Under review, IEEE ISCAS, 2027" },
+]
+
 const softSkills = [
-  { title: "Leadership & Mentorship", desc: "Led a project team and mentored peers (7-member team, K2X); mentored students as a Teaching Assistant." },
+  { title: "Leadership & Mentorship", desc: "Led one of three production projects in a six-person team (K2X Tech); mentored students as a Teaching Assistant." },
   { title: "Communication & Presentation", desc: "Presented extensively in graduate courses; liaised with international clients and stakeholders." },
   { title: "Teaching & Community", desc: "TA for Probability & Statistics (UofS, 2026) and high-school math; Microsoft Learn Student Ambassador; IEEE Student Member." },
   { title: "Volunteering", desc: "Student Wellness Center, UofS — event logistics; Media Team, University Computer Society." },
@@ -79,14 +84,14 @@ const softSkills = [
 
 const education = [
   {
-    degree: "M.Sc. Electrical Engineering",
+    degree: "MASc Electrical Engineering",
     org: "University of Saskatchewan",
-    meta: "July 2026 · Deep Learning Architectures, Computer Architecture, EDA Simulation",
+    meta: "Sep 2024 – Sep 2026 · Thesis: Streaming Overlap Dataflow for Winograd-based CNN Accelerators for Efficient Bandwidth Usage",
   },
   {
-    degree: "B.Sc. Computer Systems Engineering",
-    org: "University of Engineering & Technology, Peshawar",
-    meta: "2023",
+    degree: "BSc Computer Systems Engineering",
+    org: "UET Peshawar",
+    meta: "Sep 2019 – Jul 2023",
   },
 ]
 
@@ -94,7 +99,7 @@ const ROLES = [
   "RTL & FPGA Design Engineer",
   "AI Accelerator Architect",
   "SystemVerilog / UVM Verification",
-  "M.Sc. Electrical Engineering",
+  "MASc Electrical Engineering",
 ]
 
 function useReveal() {
@@ -159,6 +164,7 @@ const IndexPage: React.FC<PageProps> = () => {
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
+            <a href="#publications">Publications</a>
             <a href="#beyond">Beyond</a>
             <a href="#contact">Contact</a>
           </div>
@@ -293,6 +299,23 @@ const IndexPage: React.FC<PageProps> = () => {
           </div>
         </section>
 
+        <section id="publications">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <div className="k">Research</div>
+              <h2>Publications</h2>
+            </div>
+            <div className="edu-grid reveal">
+              {publications.map(p => (
+                <div className="edu-card" key={p.title}>
+                  <h3>{p.title}</h3>
+                  <div className="meta">{p.meta}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="beyond">
           <div className="wrap">
             <div className="section-head reveal">
@@ -343,7 +366,7 @@ export const Head: HeadFC = () => (
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="description"
-      content="Syed Mohsin Shah — M.Sc. Electrical Engineering candidate specializing in RTL and FPGA design for AI accelerators."
+      content="Syed Mohsin Shah — MASc Electrical Engineering candidate specializing in RTL and FPGA design for AI accelerators."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
   </>

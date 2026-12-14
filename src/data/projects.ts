@@ -17,7 +17,6 @@ export type Project = {
   name: string
   desc: string
   tags: string[]
-  repo?: string
   arch: { nodes: ArchNode[]; edges: ArchEdge[] } // diagram viewBox is 800x400
   sections: Section[] // empty sections are not rendered
 }
@@ -28,7 +27,6 @@ export const projects: Project[] = [
     name: "Streaming Overlap Winograd Accelerator",
     desc: "An FPGA accelerator for CNN inference built on Winograd convolution, and the subject of my MASc thesis. It runs standard, strided, depthwise, pooling and fully connected layers, so it covers most CNN models.",
     tags: ["SystemVerilog", "Python", "C", "C++", "Quartus Prime", "Arria 10 SX SoC"],
-    repo: "https://gitfront.io/r/mohseee/EPj53hQYJxAz/streamed-winograd-accelerator/",
     arch: {
       nodes: [
         { id: "host", label: "Host PC (PCIe x8)", x: 10, y: 40, w: 140 },
@@ -128,7 +126,6 @@ export const projects: Project[] = [
     name: "Built-In Self-Test for a Low-Power Systolic AI Accelerator",
     desc: "A test architecture for a weight-stationary systolic processing-element (PE) array, the kind of MAC array used in TPU-style AI accelerators. Based on Lee, Lee and Kang, \"A Robust Test Architecture for Low-Power AI Accelerators\" (IEEE TCAD, 2025), extended with on-chip pattern generation and response compaction so the whole test runs on chip with no external tester.",
     tags: ["Verilog-2001", "Questa", "Python", "DFT", "BIST"],
-    repo: "https://github.com/mohsin-code/pe_array_test",
     arch: {
       nodes: [
         { id: "fsm", label: "BIST FSM Controller", x: 300, y: 20, w: 170 },
@@ -196,7 +193,6 @@ export const projects: Project[] = [
     name: "Fused Depthwise-Pointwise Accelerator",
     desc: "An FPGA accelerator for depthwise separable convolution, the building block of efficient CNNs such as MobileNet.",
     tags: ["SystemVerilog", "Python", "Vivado", "Xilinx ZCU102"],
-    repo: "https://gitfront.io/r/mohseee/gVZ3bsStXjUP/depthwise-conv-accelerator/",
     arch: {
       nodes: [
         { id: "mem", label: "IFMAP Memory", x: 10, y: 175, w: 120 },
@@ -250,7 +246,6 @@ export const projects: Project[] = [
     name: "Power-Efficient Truncation-Based Posit Multiplier",
     desc: "An ASIC multiplier for posit numbers, an alternative to IEEE floating point.",
     tags: ["Verilog", "Synopsys VCS", "Design Compiler", "ASIC"],
-    repo: "https://gitfront.io/r/mohseee/SbpoGpZVSCrj/power-eff-posit/",
     arch: {
       nodes: [
         { id: "a", label: "Operand A", x: 10, y: 80, w: 100 },

@@ -27,11 +27,6 @@ const ProjectPage: React.FC<PageProps<object, Ctx>> = ({ pageContext }) => {
           <h1>{p.name}</h1>
           <p className="hero-sum">{p.desc}</p>
           <div className="proj-tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
-          {p.repo && (
-            <div className="cta-row">
-              <a className="btn btn-ghost" href={p.repo} target="_blank" rel="noreferrer">View repo</a>
-            </div>
-          )}
           <div className="arch-frame"><ArchDiagram arch={p.arch} /></div>
         </div>
       </header>
